@@ -1,0 +1,10 @@
+name: dartpedia
+publish_to: none
+
+environment:
+  sdk: ^3.13.7
+
+workspace:
+  - cli
+  - command_runner
+  - wikipedia
