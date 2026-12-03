@@ -176,3 +176,26 @@ Finalmente, he actualizado cli.dart para utilizar la función write desarrollada
 
 He comprobado el funcionamiento mediante diferentes combinaciones de comandos y argumentos.
 
+
+# Lección 10
+
+En esta lección he trabajado con el tratamiento de datos JSON.
+
+He creado un nuevo paquete llamado wikipedia.
+
+También he configurado un workspace para gestionar conjuntamente los paquetes cli, command_runner y wikipedia.
+
+Dentro del nuevo paquete he creado las siguientes clases:
+
+- TitlesSet
+- Summary
+- Article
+- SearchResult
+- SearchResults
+
+He utilizado constructores factory y métodos fromJson para transformar datos JSON en objetos.
+
+También he utilizado pattern matching para comprobar la estructura y los tipos de los datos recibidos.
+
+Finalmente, he creado un archivo de ejemplo.
+

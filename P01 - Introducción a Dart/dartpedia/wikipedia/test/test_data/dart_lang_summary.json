@@ -1,0 +1,19 @@
+
+{
+  "titles": {
+    "canonical": "Dart_(programming_language)",
+    "normalized": "Dart (programming language)",
+    "display": "Dart"
+  },
+  "pageid": 33033735,
+  "lang": "en",
+  "dir": "ltr",
+  "description": "Programming language",
+  "extract": "Dart is a language used to develop applications.",
+  "extract_html": "<p>Dart is a programming language.</p>",
+  "content_urls": {
+    "desktop": {
+      "page": "https://en.wikipedia.org/wiki/Dart_(programming_language)"
+    }
+  }
+}

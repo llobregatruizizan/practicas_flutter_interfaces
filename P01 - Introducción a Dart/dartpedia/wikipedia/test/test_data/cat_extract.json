@@ -1,0 +1,12 @@
+
+{
+  "query": {
+    "pages": {
+      "123": {
+        "pageid": 123,
+        "title": "Cat",
+        "extract": "Cats are domesticated mammals."
+      }
+    }
+  }
+}
