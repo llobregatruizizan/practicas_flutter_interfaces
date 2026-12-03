@@ -199,3 +199,16 @@ También he utilizado pattern matching para comprobar la estructura y los tipos 
 
 Finalmente, he creado un archivo de ejemplo.
 
+# Lección 11
+
+En esta lección he trabajado con las pruebas unitarias en Dart.
+
+He comprobado que el paquete test está incluido dentro de las dependencias de desarrollo del proyecto wikipedia.
+
+He creado una carpeta llamada test_data que contiene tres archivos JSON con datos de prueba.
+
+También he creado el archivo model_test.dart.
+
+He utilizado la función group para organizar las pruebas, test para definirlas y expect para comprobar los resultados obtenidos.
+
+Finalmente, he ejecutado el comando dart test para verificar que las tres pruebas funcionan.
