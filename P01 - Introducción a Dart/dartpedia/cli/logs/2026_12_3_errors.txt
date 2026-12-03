@@ -1,0 +1,9 @@
+[2026-12-03 03:34:43.835783] INFO: Searching Wikipedia: Dart programming
+[2026-12-03 03:34:44.289495] INFO: Search completed successfully.
+[2026-12-03 03:34:55.201977] INFO: Searching Wikipedia: Dart
+[2026-12-03 03:34:55.799097] INFO: Search completed successfully.
+[2026-12-03 03:35:03.718576] INFO: Retrieving article: Cat
+[2026-12-03 03:35:04.261296] INFO: Article retrieved successfully.
+[2026-12-03 03:35:10.487489] INFO: Retrieving article: cat
+[2026-12-03 03:35:11.039144] INFO: Article retrieved successfully.
+[2026-12-03 03:35:17.225348] WARNING: ArgumentException: Please include a search term

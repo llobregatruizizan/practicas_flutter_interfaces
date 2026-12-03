@@ -212,3 +212,27 @@ También he creado el archivo model_test.dart.
 He utilizado la función group para organizar las pruebas, test para definirlas y expect para comprobar los resultados obtenidos.
 
 Finalmente, he ejecutado el comando dart test para verificar que las tres pruebas funcionan.
+
+# Lección 12
+
+En esta lección he trabajado con peticiones HTTP y la integración de una API externa.
+
+He añadido la dependencia http al paquete wikipedia.
+
+Posteriormente, he creado una carpeta llamada api dentro de lib/src, con los siguientes archivos:
+
+- summary.dart.
+- search.dart.
+- get_article.dart.
+
+He utilizado Uri.https para construir las URLs y añadir parámetros a las peticiones.
+
+También he implementado la comprobación de los códigos de respuesta HTTP y la gestión de errores mediante HttpException.
+
+He utilizado bloques try/finally para garantizar el cierre del cliente HTTP.
+
+Las respuestas JSON se transforman en objetos utilizando los modelos desarrollados en las lecciones anteriores.
+
+Finalmente, he exportado las nuevas funciones desde wikipedia.dart.
+
+

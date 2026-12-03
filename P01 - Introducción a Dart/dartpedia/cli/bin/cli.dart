@@ -1,17 +1,27 @@
 
+import 'package:cli/cli.dart';
 import 'package:command_runner/command_runner.dart';
 
-const version = '0.0.1';
-
 Future<void> main(List<String> arguments) async {
-  final commandRunner = CommandRunner(
+  final logger = initFileLogger('errors');
+
+  final app = CommandRunner(
     onOutput: (String output) async {
       await write(output);
     },
     onError: (Object error) {
+      logger.warning(error.toString());
       print(error.toString().errorText);
     },
-  )..addCommand(HelpCommand());
+  )
+    ..addCommand(HelpCommand())
+    ..addCommand(SearchCommand(logger: logger))
+    ..addCommand(GetArticleCommand(logger: logger));
 
-  await commandRunner.run(arguments);
+  try {
+    await app.run(arguments);
+  } on Error catch (error, stackTrace) {
+    logger.severe('Unexpected error', error, stackTrace);
+    rethrow;
+  }
 }
