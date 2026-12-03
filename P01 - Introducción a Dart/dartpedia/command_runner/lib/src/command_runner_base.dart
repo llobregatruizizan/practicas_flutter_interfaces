@@ -7,31 +7,39 @@ import 'arguments.dart';
 import 'exceptions.dart';
 
 class CommandRunner {
-  CommandRunner({this.onError});
-
+CommandRunner({this.onOutput, this.onError});
   final Map<String, Command> _commands = {};
 
+  FutureOr<void> Function(String)? onOutput;
   FutureOr<void> Function(Object)? onError;
 
   UnmodifiableSetView<Command> get commands =>
       UnmodifiableSetView(_commands.values.toSet());
 
-  Future<void> run(List<String> input) async {
-    try {
-      final results = parse(input);
+ 
+Future<void> run(List<String> input) async {
+  try {
+    final results = parse(input);
 
-      if (results.command != null) {
-        final output = await results.command!.run(results);
-        print(output.toString());
-      }
-    } on Exception catch (exception) {
-      if (onError != null) {
-        await onError!(exception);
+    if (results.command != null) {
+      final output = await results.command!.run(results);
+      final text = output.toString();
+
+      if (onOutput == null) {
+        print(text);
       } else {
-        rethrow;
+        await onOutput!(text);
       }
     }
+  } on Exception catch (exception) {
+    if (onError != null) {
+      await onError!(exception);
+    } else {
+      rethrow;
+    }
   }
+}
+
 
   void addCommand(Command command) {
     _commands[command.name] = command;
