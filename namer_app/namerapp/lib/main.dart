@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:namerapp/appState.dart';
+import 'package:namerapp/tema.dart';
+
+import 'package:provider/provider.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  ChangeNotifier funcionContexto(BuildContext context) => Appstate();
+
+  final Color colorbase = Colors.orange;
+
+  @override
+  Widget build(BuildContext context) {
+    final Tema miTema = Tema(colorbase);
+
+    return ChangeNotifierProvider(
+      create: (context) => Appstate(),
+      child: MaterialApp(
+        title: 'Namer App',
+        theme: miTema.getTema(),
+        home: Home(),
+      ),
+    );
+  }
+}
+
+class Home extends StatelessWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [Text('A random idea:'), Text(appState.current.asLowerCase)],
+      ),
+    );
+  }
+}
