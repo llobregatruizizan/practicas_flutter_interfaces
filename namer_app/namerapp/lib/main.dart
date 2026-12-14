@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
     final Tema miTema = Tema(colorbase);
 
     return ChangeNotifierProvider(
-      create: (context) => Appstate(),
+      create: funcionContexto,
       child: MaterialApp(
         title: 'Namer App',
         theme: miTema.getTema(),
@@ -33,8 +33,11 @@ class MyApp extends StatelessWidget {
 class Home extends StatelessWidget {
   const new({super.key});
 
+
   @override
   Widget build(BuildContext context) {
+  var appState = context.watch<Appstate>;
+
     return Scaffold(
       body: Column(
         children: [Text('A random idea:'), Text(appState.current.asLowerCase)],
