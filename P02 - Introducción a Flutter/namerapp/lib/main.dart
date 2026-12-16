@@ -4,6 +4,7 @@ import 'package:namerapp/tema.dart';
 import 'package:namerapp/bigCard.dart';
 import 'package:provider/provider.dart';
 import 'generatorPage.dart';
+import 'favoritesPage.dart';
 
 void main() {
   runApp(MyApp());
@@ -50,7 +51,7 @@ class _HomeState extends State<Home> {
         page = const GeneratorPage();
         break;
       case 1:
-        page = const Placeholder();
+        page = const FavoritesPage();
         break;
       default:
         throw UnimplementedError('no widget for $selectedIndex');
