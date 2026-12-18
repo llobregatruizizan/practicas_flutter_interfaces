@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../theme/app_text_styles.dart';
 
 class SectionTitle extends StatelessWidget {
   final String title;
@@ -18,11 +19,7 @@ class SectionTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style: const TextStyle(
-            fontSize: 19,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF25243A),
-          ),
+          style: AppTextStyles.sectionTitle,
         ),
         if (trailing != null) trailing!,
       ],

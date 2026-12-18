@@ -1,5 +1,8 @@
 
 import 'package:flutter/material.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import '../theme/app_dimensions.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
@@ -18,22 +21,19 @@ class PrimaryButton extends StatelessWidget {
     return FilledButton.icon(
       onPressed: onPressed,
       style: FilledButton.styleFrom(
-        backgroundColor: const Color(0xFF5146D8),
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 14,
-        ),
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.white,
+        padding: AppDimensions.buttonPadding,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(
+            AppDimensions.buttonRadius,
+          ),
         ),
       ),
       icon: Icon(icon),
       label: Text(
         label,
-        style: const TextStyle(
-          fontWeight: FontWeight.w600,
-        ),
+        style: AppTextStyles.button,
       ),
     );
   }

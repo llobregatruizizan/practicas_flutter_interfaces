@@ -5,6 +5,8 @@ import 'data/sample_products.dart';
 import 'screens/home_screen.dart';
 import 'screens/products_screen.dart';
 import 'screens/favorites_screen.dart';
+import 'theme/app_colors.dart';
+import 'theme/app_text_styles.dart';
 
 void main() => runApp(const MyApp());
 
@@ -19,9 +21,9 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5146D8),
+          seedColor: AppColors.primary,
         ),
-        scaffoldBackgroundColor: const Color(0xFFF5F5FA),
+        scaffoldBackgroundColor: AppColors.background,
       ),
       home: const StoreApp(),
     );
@@ -102,13 +104,9 @@ class _StoreAppState extends State<StoreApp> {
       appBar: AppBar(
         title: Text(
           pageTitle,
-          style: const TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF25243A),
-          ),
+          style: AppTextStyles.appBarTitle,
         ),
-        backgroundColor: const Color(0xFFF5F5FA),
+        backgroundColor: AppColors.background,
         elevation: 0,
       ),
       body: pageContent,
@@ -119,8 +117,8 @@ class _StoreAppState extends State<StoreApp> {
             currentIndex = index;
           });
         },
-        backgroundColor: Colors.white,
-        indicatorColor: const Color(0xFFE9E8FF),
+        backgroundColor: AppColors.white,
+        indicatorColor: AppColors.bannerBackground,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),

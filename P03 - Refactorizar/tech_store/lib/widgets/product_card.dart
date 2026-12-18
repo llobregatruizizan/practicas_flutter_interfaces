@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import '../theme/app_dimensions.dart';
 
 class ProductCard extends StatelessWidget {
   final Product product;
@@ -17,47 +20,43 @@ class ProductCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
+      color: AppColors.white,
       elevation: 0,
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: AppDimensions.cardMargin,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(
+          AppDimensions.cardRadius,
+        ),
         side: const BorderSide(
-          color: Color(0xFFE9E8F0),
+          color: AppColors.border,
         ),
       ),
       child: ListTile(
-        contentPadding: const EdgeInsets.all(12),
+        contentPadding: AppDimensions.cardPadding,
         leading: Container(
-          width: 58,
-          height: 58,
+          width: AppDimensions.productImageSize,
+          height: AppDimensions.productImageSize,
           decoration: BoxDecoration(
             color: product.color,
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(
+              AppDimensions.productIconRadius,
+            ),
           ),
           child: Icon(
             product.icon,
-            size: 29,
-            color: const Color(0xFF373452),
+            size: AppDimensions.productIconSize,
+            color: AppColors.productIcon,
           ),
         ),
         title: Text(
           product.name,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF25243A),
-          ),
+          style: AppTextStyles.productTitle,
         ),
         subtitle: Text(
           '${product.category} · ${product.description}\n€${product.price.toStringAsFixed(2)}',
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 12,
-            height: 1.5,
-            color: Color(0xFF77768A),
-          ),
+          style: AppTextStyles.productSubtitle,
         ),
         trailing: IconButton(
           onPressed: onToggleFavorite,
@@ -66,8 +65,8 @@ class ProductCard extends StatelessWidget {
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
             color: isFavorite
-                ? const Color(0xFFE45172)
-                : const Color(0xFF9291A2),
+                ? AppColors.favorite
+                : AppColors.notFavorite,
           ),
         ),
       ),

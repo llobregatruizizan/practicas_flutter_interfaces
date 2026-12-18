@@ -1,6 +1,12 @@
 
 import 'package:flutter/material.dart';
 import '../models/product.dart';
+import '../widgets/product_card.dart';
+import '../widgets/section_title.dart';
+import '../widgets/primary_button.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import '../theme/app_dimensions.dart';
 
 class HomeScreen extends StatelessWidget {
   final List<Product> products;
@@ -19,167 +25,75 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
+      padding: AppDimensions.screenPadding,
       children: [
         const Text(
           'Hola, bienvenido',
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF25243A),
-          ),
+          style: AppTextStyles.welcomeTitle,
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppDimensions.spacing6),
         const Text(
           'Descubre productos para tu día a día.',
-          style: TextStyle(
-            fontSize: 15,
-            color: Color(0xFF77768A),
-          ),
+          style: AppTextStyles.welcomeSubtitle,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppDimensions.spacing20),
 
         // Banner principal.
         Container(
-          padding: const EdgeInsets.all(20),
+          padding: AppDimensions.bannerPadding,
           decoration: BoxDecoration(
-            color: const Color(0xFFE9E8FF),
-            borderRadius: BorderRadius.circular(22),
+            color: AppColors.bannerBackground,
+            borderRadius: BorderRadius.circular(
+              AppDimensions.bannerRadius,
+            ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
                 'La tecnología que\nva contigo',
-                style: TextStyle(
-                  fontSize: 23,
-                  height: 1.15,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF25243A),
-                ),
+                style: AppTextStyles.bannerTitle,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppDimensions.spacing8),
               const Text(
                 'Encuentra tus próximos productos favoritos.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Color(0xFF65647A),
-                ),
+                style: AppTextStyles.bannerSubtitle,
               ),
-              const SizedBox(height: 16),
-              FilledButton.icon(
+              const SizedBox(height: AppDimensions.spacing16),
+
+              PrimaryButton(
+                label: 'Explorar catálogo',
+                icon: Icons.storefront_outlined,
                 onPressed: onExploreCatalog,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF5146D8),
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 14,
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                icon: const Icon(Icons.storefront_outlined),
-                label: const Text(
-                  'Explorar catálogo',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 26),
+
+        const SizedBox(height: AppDimensions.spacing26),
 
         // Encabezado de sección.
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            const Text(
-              'Productos destacados',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF25243A),
-              ),
+        SectionTitle(
+          title: 'Productos destacados',
+          trailing: TextButton(
+            onPressed: onExploreCatalog,
+            child: const Text(
+              'Ver todos',
+              style: AppTextStyles.textButton,
             ),
-            TextButton(
-              onPressed: onExploreCatalog,
-              child: const Text(
-                'Ver todos',
-                style: TextStyle(
-                  color: Color(0xFF5146D8),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
+          ),
         ),
-        const SizedBox(height: 8),
+
+        const SizedBox(height: AppDimensions.spacing8),
 
         // Tarjetas de productos destacados.
-        ...products.take(2).map((product) {
-          final isFavorite = favoriteIds.contains(product.id);
-
-          return Card(
-            color: Colors.white,
-            elevation: 0,
-            margin: const EdgeInsets.only(bottom: 12),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-              side: const BorderSide(
-                color: Color(0xFFE9E8F0),
-              ),
-            ),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(12),
-              leading: Container(
-                width: 58,
-                height: 58,
-                decoration: BoxDecoration(
-                  color: product.color,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Icon(
-                  product.icon,
-                  size: 29,
-                  color: const Color(0xFF373452),
-                ),
-              ),
-              title: Text(
-                product.name,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF25243A),
-                ),
-              ),
-              subtitle: Text(
-                '${product.category} · ${product.description}\n€${product.price.toStringAsFixed(2)}',
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 12,
-                  height: 1.5,
-                  color: Color(0xFF77768A),
-                ),
-              ),
-              trailing: IconButton(
-                onPressed: () => toggleFavorite(product.id),
-                icon: Icon(
-                  isFavorite
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  color: isFavorite
-                      ? const Color(0xFFE45172)
-                      : const Color(0xFF9291A2),
-                ),
-              ),
-            ),
-          );
-        }),
+        ...products.take(2).map(
+          (product) => ProductCard(
+            product: product,
+            isFavorite: favoriteIds.contains(product.id),
+            onToggleFavorite: () => toggleFavorite(product.id),
+          ),
+        ),
       ],
     );
   }
